@@ -1,7 +1,8 @@
 from fastapi.testclient import TestClient
-from app.main import app
-from app.guardrails import sanitize_input
+
 from app.database import init_db, query_inventory
+from app.guardrails import sanitize_input
+from app.main import app
 
 client = TestClient(app)
 

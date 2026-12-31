@@ -1,4 +1,5 @@
 import os
+
 from pydantic import BaseModel
 from pydantic_ai import Agent
 from pydantic_ai.models.ollama import OllamaModel
@@ -6,6 +7,7 @@ from pydantic_ai.providers.ollama import OllamaProvider
 
 from app.database import query_inventory
 from app.rag import search_policies
+
 
 class AgentResponse(BaseModel):
     answer: str
