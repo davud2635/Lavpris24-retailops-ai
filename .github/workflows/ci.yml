@@ -12,4 +12,10 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: ruff check app tests
-      - run: python -m pytest
+      - name: Run tests
+        env:
+          GOOGLE_API_KEY: "dummy-key-for-ci"
+        run: python -m pytest
+
+
+      
