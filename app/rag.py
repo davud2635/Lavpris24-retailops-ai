@@ -1,24 +1,26 @@
 import os
+
 import numpy as np
-from openai import OpenAI
+from openai import OpenAI, OpenAIError
 
 DOCUMENTS = [
     {
         "id": "SOP-01",
         "title": "Madspild & Nedskrivning i Detail",
-        "content": "Varer med over 5% ugentligt spild i Lavpris24 og Nordic Fresh skal flagges til kategori-teamet. Kød og mejeri nedskrives med 30% to dage før udløb."
+        "content": "Varer med over 5% ugentligt spild i Lavpris24 og Nordic Fresh skal flagges til kategori-teamet. Kød og mejeri nedskrives med 30% to dage før udløb.",
     },
     {
         "id": "SOP-02",
         "title": "Genbestilling & Sikkerhedslager",
-        "content": "Hvis lagerbeholdningen (stock_units) er lavere end ugentligt salg (weekly_sales), skal der automatisk oprettes en hasteordre til leverandøren via ERP."
+        "content": "Hvis lagerbeholdningen (stock_units) er lavere end ugentligt salg (weekly_sales), skal der automatisk oprettes en hasteordre til leverandøren via ERP.",
     },
     {
         "id": "POL-03",
         "title": "AI Governance & GDPR",
-        "content": "Kundedata, CPR-numre og personlige e-mails må aldrig sendes ufiltreret til eksterne sprogmodeller. Alle AI-kald skal logges med latenstid og kildehenvisning."
-    }
+        "content": "Kundedata, CPR-numre og personlige e-mails må aldrig sendes ufiltreret til eksterne sprogmodeller. Alle AI-kald skal logges med latenstid og kildehenvisning.",
+    },
 ]
+
 
 def _get_embedding(text: str) -> list[float]:
     client = OpenAI(
@@ -28,6 +30,7 @@ def _get_embedding(text: str) -> list[float]:
     model = os.getenv("OLLAMA_EMBED_MODEL", "nomic-embed-text")
     res = client.embeddings.create(model=model, input=text)
     return res.data[0].embedding
+
 
 def search_policies(query: str, top_k: int = 2) -> list[dict]:
     try:
@@ -39,6 +42,6 @@ def search_policies(query: str, top_k: int = 2) -> list[dict]:
             scored.append((sim, doc))
         scored.sort(key=lambda x: x[0], reverse=True)
         return [doc for _, doc in scored[:top_k]]
-    except Exception:
+    except (OpenAIError, OSError):
         # Fallback if Ollama isn't running during CI unit tests
         return DOCUMENTS[:top_k]
