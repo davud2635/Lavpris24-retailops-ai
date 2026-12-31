@@ -13,7 +13,7 @@ model = GoogleModel("gemini-2.5-flash")
 
 
 ops_agent = Agent(
-    model,
+    "google-gla:gemini-3.5-flash-lite",
     output_type=AgentResponse,
     system_prompt=(
         "Du er en pragmatisk AI-assistent for Lavpris24 og tilknyttede detail-, foodservice- og logistikenheder. "
