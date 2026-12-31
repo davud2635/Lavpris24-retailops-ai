@@ -1,28 +1,18 @@
-import os
-
+from dotenv import load_dotenv
 from pydantic import BaseModel
 from pydantic_ai import Agent
-from pydantic_ai.models.ollama import OllamaModel
-from pydantic_ai.providers.ollama import OllamaProvider
-
 from app.database import query_inventory
 from app.rag import search_policies
 
+load_dotenv()
 
 class AgentResponse(BaseModel):
     answer: str
     sources_used: list[str]
     recommended_action: str
 
-ollama_model = OllamaModel(
-    model_name=os.getenv("OLLAMA_MODEL", "qwen3:4b"),
-    provider=OllamaProvider(
-        base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/v1")
-    ),
-)
-
 ops_agent = Agent(
-    ollama_model,
+    "google:gemini-3.5-flash-lite",
     output_type=AgentResponse,
     system_prompt=(
         "Du er en pragmatisk AI-assistent for Lavpris24 og tilknyttede detail-, foodservice- og logistikenheder. "

@@ -2,6 +2,10 @@ import logging
 import time
 
 from dotenv import load_dotenv
+
+load_dotenv()
+
+
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
@@ -10,7 +14,7 @@ from app.agent import ops_agent
 from app.database import init_db
 from app.guardrails import sanitize_input
 
-load_dotenv()
+
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("lavpris24-retailops-ai")
 
