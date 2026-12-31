@@ -14,7 +14,6 @@ from app.agent import ops_agent
 from app.database import init_db
 from app.guardrails import sanitize_input
 
-
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("lavpris24-retailops-ai")
 

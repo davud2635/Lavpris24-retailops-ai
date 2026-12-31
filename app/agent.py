@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 from pydantic import BaseModel
 from pydantic_ai import Agent
+
 from app.database import query_inventory
 from app.rag import search_policies
 
