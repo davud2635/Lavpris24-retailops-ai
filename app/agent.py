@@ -1,19 +1,18 @@
+from dotenv import load_dotenv
 from pydantic import BaseModel
 from pydantic_ai import Agent
-from pydantic_ai.models.google import GoogleModel
 from app.database import query_inventory
 from app.rag import search_policies
+
+load_dotenv()
 
 class AgentResponse(BaseModel):
     answer: str
     sources_used: list[str]
     recommended_action: str
 
-model = GoogleModel("gemini-2.5-flash")
-
-
 ops_agent = Agent(
-    "google-gla:gemini-3.5-flash-lite",
+    "google:gemini-3.5-flash-lite",
     output_type=AgentResponse,
     system_prompt=(
         "Du er en pragmatisk AI-assistent for Lavpris24 og tilknyttede detail-, foodservice- og logistikenheder. "
