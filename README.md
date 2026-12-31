@@ -7,7 +7,7 @@
 
 En produktionsklar AI-assistent og REST API bygget til detailhandel, engros, foodservice og logistik. Løsningen giver indkøbere og supply chain-analytikere adgang til at stille spørgsmål på tværs af **strukturerede ERP-data (SQL)** og **ustrukturerede interne dokumenter (RAG)** – med indbygget GDPR-maskering, kortbaseret web-UI, struktureret output og automatiseret CI/CD.
 
-* **Live Demo:** `https://lavpris24-retailops-ai.onrender.comm` *(Kører på Render Free Tier – første kald efter 15 min. inaktivitet tager ca. 30–50 sek. om at vågne)*
+* **Live Demo:** `https://lavpris24-retailops-ai.onrender.com` *(Kører på Render Free Tier – første kald efter 15 min. inaktivitet tager ca. 30–50 sek. om at vågne)*
 * **Swagger API-dokumentation:** `https://lavpris24-retailops-ai.onrender.com/docs`
 * **Health Check:** `https://lavpris24-retailops-ai.onrender.com/health`
 
