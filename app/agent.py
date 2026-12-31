@@ -9,7 +9,8 @@ class AgentResponse(BaseModel):
     sources_used: list[str]
     recommended_action: str
 
-model = GoogleModel("google-gla:gemini-3.5-flash-lite")
+model = GoogleModel("gemini-2.5-flash")
+
 
 ops_agent = Agent(
     model,
